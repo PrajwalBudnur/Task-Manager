@@ -1,0 +1,228 @@
+:root {
+    --bg-color: #f4f5f7;
+    --column-bg: #ebecf0;
+    --card-bg: #ffffff;
+    --text-main: #172b4d;
+    --text-muted: #5e6c84;
+    --primary: #0052cc;
+    --danger: #eb5a46;
+    --high-priority: #ff5630;
+    --medium-priority: #ffab00;
+    --low-priority: #36b37e;
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+}
+
+select, .btn, input, textarea {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn {
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #ccc;
+    font-weight: 500;
+}
+
+.btn.primary-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+}
+
+/* Board Layout */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.column {
+    background: var(--column-bg);
+    border-radius: var(--border-radius);
+    padding: 12px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.column-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.task-count {
+    background: #dfe1e6;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.task-list {
+    flex-grow: 1;
+    min-height: 50px;
+}
+
+/* Drag & Drop Visual Cues */
+.column.drag-over {
+    background: #dfe1e6;
+    border: 2px dashed #0052cc;
+}
+
+/* Task Cards */
+.task-card {
+    background: var(--card-bg);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: grab;
+    transition: transform 0.1s ease;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+.task-card.dragging {
+    opacity: 0.5;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.task-title {
+    font-weight: 500;
+    font-size: 15px;
+}
+
+.task-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.task-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 10px;
+}
+
+.badge.low { background: var(--low-priority); }
+.badge.medium { background: var(--medium-priority); }
+.badge.high { background: var(--high-priority); }
+
+.due-date { color: var(--text-muted); }
+
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.5;
+}
+
+.icon-btn:hover { opacity: 1; }
+.delete-btn:hover { color: var(--danger); }
+
+/* Modal */
+dialog {
+    margin: auto;
+    padding: 24px;
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 100%;
+    max-width: 400px;
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.5);
+}
+
+.form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
