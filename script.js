@@ -1,5 +1,5 @@
 let tasks = JSON.parse(localStorage.getItem('kanban_tasks')) || [];
-let currentFilter = 'all'; // all, active, completed
+let currentFilter = 'all'; 
 
 const board = document.getElementById('board');
 const taskModal = document.getElementById('task-modal');
