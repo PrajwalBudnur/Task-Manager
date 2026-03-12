@@ -1,29 +1,24 @@
-// --- STATE MANAGEMENT ---
 let tasks = JSON.parse(localStorage.getItem('kanban_tasks')) || [];
 let currentFilter = 'all'; // all, active, completed
 
-// --- DOM ELEMENTS ---
 const board = document.getElementById('board');
 const taskModal = document.getElementById('task-modal');
 const taskForm = document.getElementById('task-form');
 const filterSelect = document.getElementById('filter-tasks');
 
-// Modal Inputs
 const taskIdInput = document.getElementById('task-id');
 const taskTitleInput = document.getElementById('task-title');
 const taskDescInput = document.getElementById('task-desc');
 const taskPriorityInput = document.getElementById('task-priority');
 const taskDateInput = document.getElementById('task-date');
 
-// --- INITIALIZATION ---
 function init() {
     renderBoard();
     setupEventListeners();
 }
 
-// --- CORE LOGIC & DOM MANIPULATION ---
 function renderBoard() {
-    // Clear current columns
+
     document.getElementById('todo-list').innerHTML = '';
     document.getElementById('in-progress-list').innerHTML = '';
     document.getElementById('done-list').innerHTML = '';
@@ -31,7 +26,7 @@ function renderBoard() {
     let counters = { 'todo': 0, 'in-progress': 0, 'done': 0 };
 
     tasks.forEach(task => {
-        // Apply Filters
+    
         if (currentFilter === 'active' && task.status === 'done') return;
         if (currentFilter === 'completed' && task.status !== 'done') return;
 
@@ -40,7 +35,7 @@ function renderBoard() {
         counters[task.status]++;
     });
 
-    // Update counters
+  
     document.getElementById('todo-count').textContent = counters['todo'];
     document.getElementById('in-progress-count').textContent = counters['in-progress'];
     document.getElementById('done-count').textContent = counters['done'];
@@ -69,20 +64,20 @@ function createTaskElement(task) {
         </div>
     `;
 
-    // Setup Drag API Event Listeners for the specific card
+    
     div.addEventListener('dragstart', handleDragStart);
     div.addEventListener('dragend', handleDragEnd);
 
     return div;
 }
 
-// --- LOCAL STORAGE ---
+
 function saveTasks() {
     localStorage.setItem('kanban_tasks', JSON.stringify(tasks));
     renderBoard();
 }
 
-// --- EVENT DELEGATION & LISTENERS ---
+
 function setupEventListeners() {
     // Top Controls
     document.getElementById('open-modal-btn').addEventListener('click', openModal);
@@ -92,10 +87,10 @@ function setupEventListeners() {
         renderBoard();
     });
 
-    // Form Submission
+    
     taskForm.addEventListener('submit', handleTaskSubmit);
 
-    // Event Delegation for Edit/Delete buttons on the board
+    
     board.addEventListener('click', (e) => {
         const card = e.target.closest('.task-card');
         if (!card) return;
@@ -110,7 +105,7 @@ function setupEventListeners() {
         }
     });
 
-    // Drag & Drop API for Columns
+    
     const columns = document.querySelectorAll('.column');
     columns.forEach(column => {
         column.addEventListener('dragover', handleDragOver);
@@ -119,7 +114,7 @@ function setupEventListeners() {
     });
 }
 
-// --- MODAL & FORM LOGIC ---
+
 function openModal(taskToEdit = null) {
     taskForm.reset();
     document.getElementById('modal-title').textContent = taskToEdit.id ? 'Edit Task' : 'Add New Task';
@@ -144,22 +139,22 @@ function handleTaskSubmit(e) {
     e.preventDefault();
     
     const taskData = {
-        id: taskIdInput.value || Date.now().toString(), // Generate new ID if empty
+        id: taskIdInput.value || Date.now().toString(), 
         title: taskTitleInput.value,
         desc: taskDescInput.value,
         priority: taskPriorityInput.value,
         dueDate: taskDateInput.value,
-        status: 'todo' // Default status for new tasks
+        status: 'todo' 
     };
 
     if (taskIdInput.value) {
-        // Update existing task
+       
         const index = tasks.findIndex(t => t.id === taskData.id);
-        // Retain existing status when editing
+       
         taskData.status = tasks[index].status; 
         tasks[index] = taskData;
     } else {
-        // Add new task
+     
         tasks.push(taskData);
     }
 
@@ -167,7 +162,7 @@ function handleTaskSubmit(e) {
     closeModal();
 }
 
-// --- DRAG AND DROP API ---
+
 function handleDragStart(e) {
     e.dataTransfer.setData('text/plain', e.target.dataset.id);
     e.target.classList.add('dragging');
@@ -179,7 +174,7 @@ function handleDragEnd(e) {
 }
 
 function handleDragOver(e) {
-    e.preventDefault(); // Necessary to allow dropping
+    e.preventDefault(); 
     const column = e.target.closest('.column');
     if(column) column.classList.add('drag-over');
 }
@@ -199,7 +194,7 @@ function handleDrop(e) {
     const taskId = e.dataTransfer.getData('text/plain');
     const newStatus = column.dataset.status;
 
-    // Update state
+   
     const taskIndex = tasks.findIndex(t => t.id === taskId);
     if (taskIndex > -1) {
         tasks[taskIndex].status = newStatus;
@@ -207,5 +202,5 @@ function handleDrop(e) {
     }
 }
 
-// Start App
+
 init();
