@@ -1,228 +1,169 @@
-:root {
-    --bg-color: #f4f5f7;
-    --column-bg: #ebecf0;
-    --card-bg: #ffffff;
-    --text-main: #172b4d;
-    --text-muted: #5e6c84;
-    --primary: #0052cc;
-    --danger: #eb5a46;
-    --high-priority: #ff5630;
-    --medium-priority: #ffab00;
-    --low-priority: #36b37e;
-    --border-radius: 8px;
-}
-
-* {
-    box-sizing: border-box;
+*{
     margin: 0;
     padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing: border-box;
 }
 
-body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-}
-
-.app-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-}
-
-.controls {
-    display: flex;
-    gap: 12px;
-}
-
-select, .btn, input, textarea {
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.btn {
-    cursor: pointer;
-    background: #fff;
-    border: 1px solid #ccc;
-    font-weight: 500;
-}
-
-.btn.primary-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-}
-
-/* Board Layout */
-.board {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    align-items: start;
-}
-
-.column {
-    background: var(--column-bg);
-    border-radius: var(--border-radius);
-    padding: 12px;
-    min-height: 400px;
-    display: flex;
-    flex-direction: column;
-}
-
-.column-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.column-header h2 {
-    font-size: 16px;
-    font-weight: 600;
-}
-
-.task-count {
-    background: #dfe1e6;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-}
-
-.task-list {
-    flex-grow: 1;
-    min-height: 50px;
-}
-
-/* Drag & Drop Visual Cues */
-.column.drag-over {
-    background: #dfe1e6;
-    border: 2px dashed #0052cc;
-}
-
-/* Task Cards */
-.task-card {
-    background: var(--card-bg);
-    border-radius: 6px;
-    padding: 12px;
-    margin-bottom: 10px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    cursor: grab;
-    transition: transform 0.1s ease;
-}
-
-.task-card:active {
-    cursor: grabbing;
-}
-
-.task-card.dragging {
-    opacity: 0.5;
-}
-
-.task-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 8px;
-}
-
-.task-title {
-    font-weight: 500;
-    font-size: 15px;
-}
-
-.task-desc {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-}
-
-.task-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-}
-
-.badge {
-    padding: 2px 6px;
-    border-radius: 4px;
-    color: white;
-    font-weight: bold;
-    text-transform: uppercase;
-    font-size: 10px;
-}
-
-.badge.low { background: var(--low-priority); }
-.badge.medium { background: var(--medium-priority); }
-.badge.high { background: var(--high-priority); }
-
-.due-date { color: var(--text-muted); }
-
-.task-actions {
-    display: flex;
-    gap: 6px;
-}
-
-.icon-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    opacity: 0.5;
-}
-
-.icon-btn:hover { opacity: 1; }
-.delete-btn:hover { color: var(--danger); }
-
-/* Modal */
-dialog {
-    margin: auto;
-    padding: 24px;
-    border: none;
-    border-radius: var(--border-radius);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+html,body{
+    height: 100%;
     width: 100%;
-    max-width: 400px;
 }
-
-dialog::backdrop {
-    background: rgba(0,0,0,0.5);
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
+:root{
+    --background-color: #000000;
+    --bg-button-color:#1a1a1a;
+    --primary-text-color: #f4f4f4;
+    --bg-task-color:#2a2a2a;
+    --delete-color:#ff4d4d;
 
-.form-group {
-    margin-bottom: 16px;
+    /* Padding varaibles */
+    --nav-padding: 15px 30px;
+    --section-padding: 15px 30px;
+    --padding-s:5px ;
+    --padding-m:10px;
+    --padding-l:15px;
+    --padding-xl:20px;
+    --padding-xxl:30px;
+
+    /* border radius variables */
+    --border-radius-s:5px;
+    --border-radius-m:10px
+}
+body{
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+}
+main{
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
-
-.form-group label {
-    margin-bottom: 6px;
-    font-weight: 500;
-    font-size: 14px;
-}
-
-.form-row {
+nav{
+    padding:var(--nav-padding);
     display: flex;
-    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background-color: var(--background-color);
 }
 
-.form-row .form-group {
-    flex: 1;
+nav button{
+    background-color: var(--bg-button-color);
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    padding: var(--padding-m) var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-radius-m);
+
 }
 
-.modal-actions {
+section{
+    padding: var(--section-padding);
     display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 24px;
+    flex-grow: 1;
+    justify-content: space-between;
+    gap: var(--padding-xxl);
+}
+
+section .task-column{
+    background-color: var(--bg-button-color);
+    flex-grow: 1;
+    width: 100%;
+    padding: var(--padding-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    transition: all 0.7s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+}
+section .task-column.hover-over{
+    border: 2px dashed var(--primary-text-color);
+    scale: 1.05;
+}
+section .task-column .heading{
+    width: 100% ;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .task-column .task{
+    background-color: var(--bg-task-color);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+    cursor: grab;
+}
+section .task-column .task button{
+    align-self: flex-end;
+    cursor: pointer;
+    padding: var(--padding-s) var(--padding-m);
+    border-radius: var(--border-radius-s);
+    outline: none;
+    background-color: var(--delete-color);
+    color: var(--primary-text-color);
+
+}
+
+.modal{
+
+    position: fixed;
+    height: 100vh;
+    width: 100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+}
+.modal.active{
+    display: flex;
+}
+.modal .bg{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: #ffffff05;
+    backdrop-filter: blur(5px);
+
+}
+.modal .center{
+    background-color: var(--bg-button-color);
+    padding: var(--padding-xxl);
+    border-radius: var(--border-radius-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-m);
+    z-index: 10;
+
+
+}
+.modal .center input, .modal .center textarea, .modal .center select{
+    border-color: var(--bg-task-color);
+    border: none;
+    outline: none;
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+    padding: var(--padding-m);;
+    border-radius: var(--border-radius-s);
+}
+
+.modal .center button{
+    background-color: var(--bg-task-color);
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    cursor: pointer;
+     border-radius: var(--border-radius-m);
+     width: fit-content;
+     align-self: center;
+     padding: var(--padding-s) var(--padding-m);
 }
